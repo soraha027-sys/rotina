@@ -74,6 +74,17 @@ public class MainActivity extends Activity {
         col.addView(slider("Opacidade", Prefs.OPACIDADE, 60, 10, 100));
         col.addView(slider("Tamanho", Prefs.TAMANHO, 100, 60, 200));
 
+        Button btResetar = botao();
+        btResetar.setText("Trazer o botão de volta pro lugar");
+        btResetar.setOnClickListener(v -> {
+            if (!Settings.canDrawOverlays(this)) { btPermissao.performClick(); return; }
+            prefs.edit().putBoolean(Prefs.LIGADO, true).apply();
+            startForegroundService(new Intent(this, OverlayService.class).setAction(OverlayService.ACAO_RESETAR));
+            atualizar();
+        });
+        ((LinearLayout.LayoutParams) btResetar.getLayoutParams()).topMargin = dp(20);
+        col.addView(btResetar);
+
         @SuppressLint("UseSwitchCompatOrMaterialCode")
         Switch sw = new Switch(this);
         sw.setText("Controlar só o volume de mídia");
@@ -85,7 +96,7 @@ public class MainActivity extends Activity {
         sw.setOnCheckedChangeListener((CompoundButton c, boolean on) ->
                 prefs.edit().putBoolean(Prefs.SO_MIDIA, on).apply());
         col.addView(sw);
-        TextView dica = texto("Desligado = funciona igual ao botão físico (mexe no que estiver tocando: mídia, ligação ou toque).", 12);
+        TextView dica = texto("Desligado = abre o volume do que estiver tocando (mídia, ligação ou toque), igual ao botão físico.", 12);
         dica.setTextColor(0xFF777777);
         col.addView(dica);
 
@@ -103,7 +114,7 @@ public class MainActivity extends Activity {
         lpb.topMargin = dp(24);
         col.addView(btBateria);
 
-        TextView rodape = texto("Toque: + / −   •   Segure: repete   •   Arraste: move", 12);
+        TextView rodape = texto("Toque: abre a barra de volume   •   Arraste: muda de lugar (gruda na borda)", 12);
         rodape.setTextColor(0xFF777777);
         rodape.setGravity(Gravity.CENTER);
         rodape.setPadding(0, dp(28), 0, 0);

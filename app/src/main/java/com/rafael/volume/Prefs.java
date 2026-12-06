@@ -10,8 +10,8 @@ final class Prefs {
     static final String OPACIDADE = "opacidade";
     static final String TAMANHO = "tamanho";
     static final String SO_MIDIA = "so_midia";
-    static final String X = "x";
-    static final String Y = "y";
+    static final String LADO = "lado";
+    static final String ALTURA = "altura";
 
     static SharedPreferences get(Context c) {
         return c.getSharedPreferences("volume", Context.MODE_PRIVATE);
